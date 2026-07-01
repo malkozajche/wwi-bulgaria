@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bulgaria in WWI — Comic Handout</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    font-family: 'Bangers', 'Impact', 'Arial Black', sans-serif;
+    background: #FAF4DC;
+    color: #1a1a1a;
+  }
+  body {
+    width: 194mm;
+    margin: 0 auto;
+    padding: 4mm;
+  }
+
+  /* PRINT BUTTON (floating, top right) */
+  .print-btn {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    background: #D62612;
+    color: #FFD93D;
+    border: 3px solid #1a1a1a;
+    box-shadow: 4px 4px 0 #1a1a1a;
+    font-family: 'Bangers', 'Impact', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    padding: 10px 20px;
+    cursor: pointer;
+    z-index: 1000;
+    transform: rotate(-2deg);
+    text-transform: uppercase;
+    transition: transform 0.1s;
+  }
+  .print-btn:hover {
+    transform: rotate(-2deg) scale(1.05);
+    background: #FFD93D;
+    color: #D62612;
+  }
+  .print-btn:active {
+    transform: rotate(-2deg) translate(2px, 2px);
+    box-shadow: 2px 2px 0 #1a1a1a;
+  }
+  @media print {
+    .print-btn { display: none; }
+  }
+
+  /* TITLE PANEL */
+  .title-panel {
+    background: #D62612;
+    color: #FAF4DC;
+    border: 3px solid #1a1a1a;
+    box-shadow: 5px 5px 0 #1a1a1a;
+    padding: 16px 18px;
+    margin: 8px 0 12px 0;
+    transform: rotate(-0.8deg);
+  }
+  .title-panel h1 {
+    font-size: 44px;
+    letter-spacing: 2px;
+    text-shadow: 3px 3px 0 #1a1a1a;
+    line-height: 1;
+  }
+  .title-panel .subtitle {
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 15px;
+    margin-top: 6px;
+    color: #FAF4DC;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+  }
+
+  /* COMIC GRID */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .panel {
+    background: #fff;
+    border: 3px solid #1a1a1a;
+    box-shadow: 3px 3px 0 #1a1a1a;
+    position: relative;
+    overflow: hidden;
+  }
+  .panel.wide { grid-column: span 2; }
+  .panel.full { grid-column: span 3; }
+
+  .panel-head {
+    background: #FFD93D;
+    color: #1a1a1a;
+    font-family: 'Bangers', 'Impact', sans-serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    border-bottom: 2px solid #1a1a1a;
+    text-transform: uppercase;
+  }
+  .panel-head.red    { background: #D62612; color: #FAF4DC; }
+  .panel-head.blue   { background: #2B6CB0; color: #FAF4DC; }
+  .panel-head.green  { background: #00966E; color: #FAF4DC; }
+  .panel-head.purple { background: #6B46C1; color: #FAF4DC; }
+
+  .panel-cap {
+    background: #fff;
+    padding: 4px 6px;
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 9.5px;
+    line-height: 1.2;
+    border-top: 1.5px solid #1a1a1a;
+    font-weight: bold;
+  }
+  .panel-cap strong { color: #D62612; }
+
+  /* SPEECH BUBBLE */
+  .bubble {
+    position: absolute;
+    background: #fff;
+    border: 2px solid #1a1a1a;
+    border-radius: 14px;
+    padding: 4px 7px;
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 8.5px;
+    font-weight: bold;
+    line-height: 1.15;
+    max-width: 55%;
+    z-index: 10;
+    box-shadow: 2px 2px 0 #1a1a1a;
+  }
+  .bubble.top-right { top: 4px; right: 4px; }
+  .bubble.top-left  { top: 4px; left: 4px; }
+
+  /* BANG labels */
+  .bang {
+    position: absolute;
+    background: #FFD93D;
+    color: #D62612;
+    font-family: 'Bangers', 'Impact', sans-serif;
+    font-size: 22px;
+    padding: 3px 10px;
+    border: 3px solid #1a1a1a;
+    transform: rotate(-8deg);
+    box-shadow: 3px 3px 0 #1a1a1a;
+    z-index: 11;
+    letter-spacing: 2px;
+  }
+  .bang.tr { top: 6px; right: 6px; }
+  .bang.bl { bottom: 30px; left: 6px; }
+
+  /* TIMELINE */
+  .timeline {
+    background: #1a1a1a;
+    color: #FAF4DC;
+    border: 3px solid #1a1a1a;
+    box-shadow: 4px 4px 0 #D62612;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .tl-cell {
+    text-align: center;
+    border-right: 1px dashed #FAF4DC;
+    padding: 2px 4px;
+  }
+  .tl-cell:last-child { border-right: none; }
+  .tl-date {
+    font-family: 'Bangers', 'Impact', sans-serif;
+    font-size: 16px;
+    color: #FFD93D;
+    letter-spacing: 0.5px;
+  }
+  .tl-event {
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 8.5px;
+    margin-top: 2px;
+    font-weight: bold;
+  }
+
+  /* COST */
+  .cost-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .cost-box {
+    background: #fff;
+    border: 3px solid #1a1a1a;
+    box-shadow: 3px 3px 0 #D62612;
+    padding: 10px;
+    text-align: center;
+  }
+  .cost-big {
+    font-family: 'Bangers', 'Impact', sans-serif;
+    font-size: 22px;
+    color: #D62612;
+    line-height: 1;
+    letter-spacing: 0.5px;
+  }
+  .cost-label {
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 10px;
+    font-weight: bold;
+    margin-top: 2px;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 9px;
+    color: #555;
+    margin-top: 10px;
+    padding: 6px 0;
+    border-top: 1.5px dashed #888;
+  }
+  .footer strong { color: #1a1a1a; }
+
+  /* IMAGE FRAMES */
+  .img-wrap {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+  .img-wrap.h110 { height: 110px; }
+  .img-wrap.h130 { height: 130px; }
+  .img-wrap.h160 { height: 160px; }
+  .img-wrap.h170 { height: 170px; }
+  .img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .img-wrap.contain img { object-fit: contain; background: #FAF4DC; }
+  .img-wrap.contain { background: #FAF4DC; }
+  .img-wrap.top img { object-position: center top; }
+
+  @media print {
+    @page { size: A4 portrait; margin: 6mm; }
+
+    html, body {
+      background: #FAF4DC !important;
+      width: 198mm !important;
+      height: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+    }
+
+    body {
+      padding: 0 !important;
+      font-size: 9pt;
+    }
+
+    /* No element may flow to a second page */
+    .grid, .panel, .timeline, .cost-bar, .title-panel, .footer {
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+
+    /* Slightly shrink image heights to fit a single A4 page */
+    .img-wrap.h110 { height: 95px !important; }
+    .img-wrap.h130 { height: 108px !important; }
+    .img-wrap.h160 { height: 135px !important; }
+    .img-wrap.h170 { height: 145px !important; }
+
+    /* Slightly tighter spacing */
+    .title-panel { padding: 10px 14px !important; margin: 6px 0 8px 0 !important; transform: rotate(-0.5deg) !important; }
+    .title-panel h1 { font-size: 34px !important; }
+    .title-panel .subtitle { font-size: 12px !important; }
+    .grid { gap: 7px !important; margin-bottom: 7px !important; }
+    .timeline { padding: 6px 9px !important; margin-bottom: 7px !important; }
+    .tl-date { font-size: 14px !important; }
+    .tl-event { font-size: 7.5pt !important; }
+    .cost-bar { gap: 7px !important; margin-bottom: 5px !important; }
+    .cost-box { padding: 6px !important; }
+    .cost-big { font-size: 18px !important; }
+    .cost-label { font-size: 9pt !important; }
+    .panel-head { font-size: 11px !important; padding: 2px 6px !important; }
+    .panel-cap { font-size: 8pt !important; padding: 3px 5px !important; }
+
+    .print-btn { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PRINT BUTTON -->
+<button class="print-btn" onclick="window.print()">★ Print A4 ★</button>
+
+<!-- ========== TITLE ========== -->
+<div class="title-panel">
+  <h1>BULGARIA IN WORLD WAR I</h1>
+  <div class="subtitle">1914 – 1918 · Eva Velcheva · 8c · NKG</div>
+</div>
+
+<!-- ========== MAIN GRID ========== -->
+<div class="grid">
+
+  <!-- 1. THE SPARK -->
+  <div class="panel">
+    <div class="panel-head red">★ 1. The Spark</div>
+    <div class="img-wrap h130">
+      <img src="images/sarajevo_jstor.jpg" alt="Sarajevo">
+      <div class="bang tr">BANG!</div>
+    </div>
+    <div class="panel-cap">
+      <strong>28 June 1914 — Sarajevo.</strong>
+      A Serbian student shoots Archduke Franz Ferdinand. Europe goes to war in one week.
+    </div>
+  </div>
+
+  <!-- 2. TREATY OF SAN STEFANO -->
+  <div class="panel">
+    <div class="panel-head green">★ 2. Treaty of San Stefano</div>
+    <div class="img-wrap h130">
+      <img src="images/sanstefano.jpg" alt="Balkans after San Stefano 1878">
+    </div>
+    <div class="panel-cap">
+      <strong>1878.</strong> Bulgaria is promised a huge territory — Macedonia and Thrace included. Months later, the Great Powers reverse it at the Treaty of Berlin.
+    </div>
+  </div>
+
+  <!-- 3. BALKAN WARS -->
+  <div class="panel">
+    <div class="panel-head blue">★ 3. Balkan Wars</div>
+    <div class="img-wrap h130">
+      <img src="images/balkan_wars_caricature_landscape.jpg" alt="Balkan Wars caricature — Ottoman besieged by Balkan League">
+    </div>
+    <div class="panel-cap">
+      <strong>1912 – 1913.</strong> The Ottoman Empire (centre, with hookah) is attacked by Bulgaria, Serbia, Greece, Montenegro. Bulgaria wins, then loses Macedonia.
+    </div>
+  </div>
+
+  <!-- 4. BULGARIA COURTED BY BOTH SIDES -->
+  <div class="panel">
+    <div class="panel-head purple">★ 4. Two Offers</div>
+    <div class="img-wrap h130">
+      <img src="images/war-postcards-of-europe-wwi-bulgaria-joins-the-central-v0-fzh81grs0r8z.webp" alt="Bulgaria on the scales between two sides">
+    </div>
+    <div class="panel-cap">
+      <strong>1915.</strong> Both sides offer Bulgaria deals. Germany's offer wins.
+    </div>
+  </div>
+
+  <!-- 2. BULGARIAN SOLDIERS — soldiers marching off to war -->
+  <div class="panel">
+    <div class="panel-head green">★ 5. The Bulgarian Army</div>
+    <div class="img-wrap h130">
+      <img src="images/sofia_leaving.jpg" alt="Bulgarian regiment marching through Sofia">
+    </div>
+    <div class="panel-cap">
+      <strong>October 1915.</strong> Bulgaria mobilises 600,000 men. The largest army in its history goes to war.
+    </div>
+  </div>
+
+  <!-- 3. TSAR FERDINAND with crown prince — landscape format -->
+  <div class="panel">
+    <div class="panel-head red">★ 6. The Tsar Decides</div>
+    <div class="img-wrap h130">
+      <img src="images/ferdinand_landscape_3.jpg" alt="Tsar Ferdinand with Crown Prince">
+      <div class="bubble top-right">"To Berlin!"</div>
+    </div>
+    <div class="panel-cap">
+      <strong>Tsar Ferdinand</strong> chooses Germany. He is promised Macedonia in exchange for the army.
+    </div>
+  </div>
+
+  <!-- 4. CAVALRY COLUMN (user's image) -->
+  <div class="panel">
+    <div class="panel-head purple">★ 7. The Centaur Rides</div>
+    <div class="img-wrap h130">
+      <img src="images/Doyranjpg.jpg" alt="Bulgarian cavalry column">
+    </div>
+    <div class="panel-cap">
+      <strong>General Ivan Kolev.</strong> Cavalry charges across Dobruja, 1916. Romanians cannot stop him.
+    </div>
+  </div>
+
+  <!-- 5. TUTRAKAN — captured weapons display (user's image) -->
+  <div class="panel">
+    <div class="panel-head blue">★ 8. Tutrakan</div>
+    <div class="img-wrap h130">
+      <img src="images/doyran2.jpg" alt="Captured Romanian weapons at Tutrakan">
+      <div class="bang bl">POW!</div>
+    </div>
+    <div class="panel-cap">
+      <strong>Sept 1916.</strong> <strong>28,000 Romanian prisoners</strong> + tons of captured weapons in 5 days.
+    </div>
+  </div>
+
+  <!-- 6. VAZOV with his three sons -->
+  <div class="panel">
+    <div class="panel-head green">★ 9. The Hero of Doiran</div>
+    <div class="img-wrap h130 top">
+      <img src="images/vazov_v2.jpg" alt="General Vladimir Vazov with his sons">
+    </div>
+    <div class="panel-cap">
+      <strong>General Vladimir Vazov</strong> (centre, with medals) and his sons. Held Doiran through 3 Allied offensives. Never fell.
+    </div>
+  </div>
+
+  <!-- 7. TRENCHES — soldiers ready to fire (user's atmospheric image) -->
+  <div class="panel wide">
+    <div class="panel-head blue">★ 10. Holding the Line</div>
+    <div class="img-wrap h160">
+      <img src="images/trenches2.jpg" alt="Bulgarian soldiers ready to fire from trench">
+      <div class="bubble top-left">"STEADY!"</div>
+    </div>
+    <div class="panel-cap">
+      <strong>Bulgarian soldiers</strong> in a front-line trench, rifles aimed over the parapet. By 1918 they had not been paid in months — yet the line held at Doiran for three years.
+    </div>
+  </div>
+
+  <!-- 8. DOBRO POLE — the breakthrough (user's image) -->
+  <div class="panel">
+    <div class="panel-head red">★ 11. The Breakthrough</div>
+    <div class="img-wrap h160">
+      <img src="images/Dobro_pole.jpg" alt="Attack at Dobro Pole">
+    </div>
+    <div class="panel-cap">
+      <strong>15 Sept 1918 — Dobro Pole.</strong> Allies finally break through the Bulgarian line. Bulgaria signs armistice 2 weeks later.
+    </div>
+  </div>
+
+</div>
+
+<!-- ========== TIMELINE ========== -->
+<div class="timeline">
+  <div class="tl-cell">
+    <div class="tl-date">14 OCT 1915</div>
+    <div class="tl-event">Bulgaria joins<br>the war</div>
+  </div>
+  <div class="tl-cell">
+    <div class="tl-date">SEPT 1916</div>
+    <div class="tl-event">Victory at<br>Tutrakan</div>
+  </div>
+  <div class="tl-cell">
+    <div class="tl-date">15 SEPT 1918</div>
+    <div class="tl-event">Allies break<br>through</div>
+  </div>
+  <div class="tl-cell">
+    <div class="tl-date">29 SEPT 1918</div>
+    <div class="tl-event">Bulgaria<br>surrenders</div>
+  </div>
+</div>
+
+<!-- ========== COST ========== -->
+<div class="cost-bar">
+  <div class="cost-box">
+    <div class="cost-big">~100,000</div>
+    <div class="cost-label">Bulgarian dead</div>
+  </div>
+  <div class="cost-box">
+    <div class="cost-big">~150,000</div>
+    <div class="cost-label">wounded</div>
+  </div>
+  <div class="cost-box">
+    <div class="cost-big">AEGEAN<br>LOST</div>
+    <div class="cost-label">Treaty of Neuilly, 1919</div>
+  </div>
+</div>
+
+<!-- ========== FOOTER ========== -->
+<div class="footer">
+  <strong>All images are in the public domain.</strong> Source: Wikimedia Commons.
+</div>
+
+</body>
+</html>

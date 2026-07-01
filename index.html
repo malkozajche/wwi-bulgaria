@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bulgaria in World War I — Eva Velcheva</title>
+<meta name="description" content="A school presentation by Eva Velcheva (8c, NKG) — how a small country took on empires. Comic-style history project on Bulgaria's role in the First World War.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    font-family: 'Bangers', 'Impact', 'Arial Black', sans-serif;
+    background: #2a2a2a;
+    color: #1a1a1a;
+    min-height: 100vh;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255, 217, 61, 0.15) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(214, 38, 18, 0.15) 0%, transparent 40%),
+      #FAF4DC;
+    padding: 40px 20px 60px 20px;
+  }
+
+  .wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+  .hero {
+    background: #D62612;
+    color: #FAF4DC;
+    border: 5px solid #1a1a1a;
+    box-shadow: 12px 12px 0 #1a1a1a;
+    padding: 40px 40px;
+    margin-bottom: 40px;
+    transform: rotate(-0.7deg);
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: 56px;
+    letter-spacing: 2px;
+    text-shadow: 5px 5px 0 #1a1a1a;
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+  .hero .dates {
+    font-family: 'Bangers', 'Impact', sans-serif;
+    font-size: 40px;
+    color: #FFD93D;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+    text-shadow: 3px 3px 0 #1a1a1a;
+  }
+  .hero .tagline {
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 20px;
+    font-weight: bold;
+    color: #FAF4DC;
+    max-width: 700px;
+    margin: 0 auto 18px auto;
+    line-height: 1.4;
+  }
+  .hero .author {
+    display: inline-block;
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 16px;
+    background: #FFD93D;
+    color: #1a1a1a;
+    border: 3px solid #1a1a1a;
+    box-shadow: 4px 4px 0 #1a1a1a;
+    padding: 10px 22px;
+    margin-top: 8px;
+    font-weight: bold;
+    transform: rotate(2deg);
+  }
+
+  /* CARDS */
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+    margin-bottom: 36px;
+  }
+  @media (max-width: 700px) {
+    .cards { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 40px; }
+    .hero .dates { font-size: 30px; }
+  }
+
+  .card {
+    background: #fff;
+    border: 4px solid #1a1a1a;
+    box-shadow: 8px 8px 0 #1a1a1a;
+    padding: 26px 28px;
+    text-decoration: none;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 11px 11px 0 #1a1a1a;
+  }
+  .card:active {
+    transform: translate(3px, 3px);
+    box-shadow: 5px 5px 0 #1a1a1a;
+  }
+
+  .card .head {
+    font-family: 'Bangers', 'Impact', sans-serif;
+    font-size: 26px;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .card.red .head    { color: #D62612; }
+  .card.blue .head   { color: #2B6CB0; }
+  .card.green .head  { color: #00966E; }
+  .card.purple .head { color: #6B46C1; }
+
+  .card .body {
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 15px;
+    line-height: 1.5;
+    font-weight: bold;
+    flex: 1;
+    margin-bottom: 14px;
+  }
+
+  .card .go {
+    font-family: 'Bangers', 'Impact', sans-serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: #FAF4DC;
+    background: #1a1a1a;
+    padding: 8px 16px;
+    display: inline-block;
+    align-self: flex-start;
+  }
+  .card.red .go    { background: #D62612; }
+  .card.blue .go   { background: #2B6CB0; }
+  .card.green .go  { background: #00966E; }
+  .card.purple .go { background: #6B46C1; }
+
+  /* ABOUT strip */
+  .about {
+    background: #1a1a1a;
+    color: #FAF4DC;
+    border: 4px solid #1a1a1a;
+    box-shadow: 8px 8px 0 #D62612;
+    padding: 26px 32px;
+    margin-bottom: 30px;
+  }
+  .about h2 {
+    font-family: 'Bangers', 'Impact', sans-serif;
+    font-size: 26px;
+    color: #FFD93D;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+    text-shadow: 3px 3px 0 #D62612;
+  }
+  .about p {
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #FAF4DC;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  .about p strong { color: #FFD93D; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 12px;
+    color: #555;
+    padding: 20px 10px;
+    border-top: 2px dashed #888;
+  }
+  footer strong { color: #D62612; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>BULGARIA IN WORLD WAR I</h1>
+    <div class="dates">1914 — 1918</div>
+    <div class="tagline">
+      Why a small country joined a giant war — and what it was really fighting for.
+    </div>
+    <div class="author">Eva Velcheva  ·  8c  ·  NKG</div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="about">
+    <h2>★ ABOUT THIS PROJECT</h2>
+    <p>
+      This is a school history project for 8th grade, presented in a <strong>comic-book style</strong> — with panels, speech bubbles, BANG! badges and hand-drawn energy.
+    </p>
+    <p>
+      The story follows Bulgaria from the wound of <strong>1878</strong> — when the Treaty of San Stefano promised a "Greater Bulgaria" that the Great Powers took away — through the <strong>Balkan Wars</strong>, the choice to join Germany in <strong>1915</strong>, and the dramatic victories and losses that followed. It ends with a personal note about the town of <strong>Kostur</strong>, where my family comes from.
+    </p>
+  </div>
+
+  <!-- CARDS -->
+  <div class="cards">
+
+    <a class="card red" href="presentation.html">
+      <div class="head">★ The Presentation</div>
+      <div class="body">
+        The full 22-slide comic-style presentation. Comic panels, speech bubbles, timeline and battle maps. Best viewed on a big screen.
+      </div>
+      <span class="go">Open →</span>
+    </a>
+
+    <a class="card blue" href="handout.html">
+      <div class="head">★ A4 Handout</div>
+      <div class="body">
+        A one-page printable handout in the same comic style. Made for the classroom — hand it to a friend to follow along.
+      </div>
+      <span class="go">Open →</span>
+    </a>
+
+    <a class="card green" href="speaker-notes.html">
+      <div class="head">★ Speaker Notes</div>
+      <div class="body">
+        The full story I told during the presentation — slide by slide, in my own words. With stage directions and pauses.
+      </div>
+      <span class="go">Open →</span>
+    </a>
+
+    <a class="card purple" href="sources.html">
+      <div class="head">★ Sources</div>
+      <div class="body">
+        Books, academic encyclopedias, museums, and family oral history. Where the story comes from.
+      </div>
+      <span class="go">Open →</span>
+    </a>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <strong>All images are in the public domain.</strong> Source: Wikimedia Commons. &nbsp;·&nbsp;
+    Made by Eva Velcheva, 2026.
+  </footer>
+
+</div>
+
+</body>
+</html>

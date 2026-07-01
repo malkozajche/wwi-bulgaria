@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bulgaria in WWI — Comic Presentation (v2, 22 slides)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    font-family: 'Bangers', 'Impact', 'Arial Black', sans-serif;
+    background: #2a2a2a;
+    color: #1a1a1a;
+  }
+
+  /* SLIDE */
+  .slide {
+    width: 1280px;
+    height: 720px;
+    background: #FAF4DC;
+    margin: 24px auto;
+    padding: 28px 36px 60px 36px;
+    position: relative;
+    overflow: hidden;
+    border: 4px solid #1a1a1a;
+    box-shadow: 10px 10px 0 #1a1a1a;
+    page-break-after: always;
+  }
+
+  /* TITLE PANEL — red bar */
+  .title-panel {
+    background: #D62612;
+    color: #FAF4DC;
+    border: 4px solid #1a1a1a;
+    box-shadow: 8px 8px 0 #1a1a1a;
+    padding: 14px 24px;
+    margin-bottom: 18px;
+    transform: rotate(-0.6deg);
+  }
+  .title-panel h1 {
+    font-size: 38px;
+    letter-spacing: 1.5px;
+    text-shadow: 3px 3px 0 #1a1a1a;
+    line-height: 1;
+  }
+  .title-panel .subtitle {
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 15px;
+    margin-top: 6px;
+    font-weight: normal;
+  }
+
+  /* COVER */
+  .cover {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .cover .title-panel {
+    transform: rotate(-1.2deg);
+    padding: 32px 50px;
+    margin-bottom: 20px;
+  }
+  .cover h1 {
+    font-size: 64px;
+    text-shadow: 5px 5px 0 #1a1a1a;
+  }
+  .cover .subtitle { font-size: 22px; margin-top: 10px; }
+  .cover .dates {
+    font-family: 'Bangers', 'Impact', sans-serif;
+    font-size: 70px;
+    color: #D62612;
+    text-shadow: 4px 4px 0 #1a1a1a;
+    background: #FFD93D;
+    border: 4px solid #1a1a1a;
+    box-shadow: 6px 6px 0 #1a1a1a;
+    padding: 16px 36px;
+    margin-top: 22px;
+    transform: rotate(2deg);
+    letter-spacing: 4px;
+  }
+  .cover .author {
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 20px;
+    margin-top: 30px;
+    background: #fff;
+    border: 3px solid #1a1a1a;
+    box-shadow: 4px 4px 0 #1a1a1a;
+    padding: 10px 22px;
+    transform: rotate(-1deg);
+    font-weight: bold;
+  }
+
+  /* PANELS */
+  .panel {
+    background: #fff;
+    border: 4px solid #1a1a1a;
+    box-shadow: 6px 6px 0 #1a1a1a;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .panel-head {
+    background: #FFD93D;
+    color: #1a1a1a;
+    font-family: 'Bangers', 'Impact', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1.2px;
+    padding: 6px 12px;
+    border-bottom: 3px solid #1a1a1a;
+    text-transform: uppercase;
+  }
+  .panel-head.red    { background: #D62612; color: #FAF4DC; }
+  .panel-head.blue   { background: #2B6CB0; color: #FAF4DC; }
+  .panel-head.green  { background: #00966E; color: #FAF4DC; }
+  .panel-head.purple { background: #6B46C1; color: #FAF4DC; }
+
+  .panel-body {
+    padding: 10px 14px;
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 13.5px;
+    line-height: 1.4;
+    font-weight: bold;
+    flex: 1;
+  }
+  .panel-body strong { color: #D62612; }
+
+  .panel-img {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    background: #FAF4DC;
+  }
+  .panel-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .panel-img.contain img { object-fit: contain; }
+  .panel-cap {
+    background: #fff;
+    padding: 8px 12px;
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 12.5px;
+    line-height: 1.3;
+    border-top: 2px solid #1a1a1a;
+    font-weight: bold;
+  }
+  .panel-cap strong { color: #D62612; }
+
+  /* GRIDS */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; height: calc(100% - 100px); }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; height: calc(100% - 100px); }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12px; height: calc(100% - 100px); }
+  .grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; height: calc(100% - 100px); }
+
+  /* BIG NUMBER BOX */
+  .big-num {
+    background: #fff;
+    border: 4px solid #1a1a1a;
+    box-shadow: 6px 6px 0 #D62612;
+    padding: 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .big-num .num {
+    font-family: 'Bangers', 'Impact', sans-serif;
+    font-size: 44px;
+    color: #D62612;
+    line-height: 1;
+    text-shadow: 3px 3px 0 #1a1a1a;
+    letter-spacing: 1px;
+  }
+  .big-num .lbl {
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 6px;
+    color: #1a1a1a;
+  }
+  .big-num .sub {
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 8px;
+    color: #555;
+  }
+
+  /* BULLETS */
+  .bullets {
+    background: #fff;
+    border: 4px solid #1a1a1a;
+    box-shadow: 6px 6px 0 #1a1a1a;
+    padding: 16px 22px;
+    font-family: 'Comic Sans MS', cursive;
+  }
+  .bullets ul { list-style: none; }
+  .bullets li {
+    font-size: 15px;
+    line-height: 1.4;
+    padding: 5px 0 5px 28px;
+    position: relative;
+    font-weight: bold;
+  }
+  .bullets li::before {
+    content: "★";
+    position: absolute;
+    left: 0;
+    top: 5px;
+    color: #D62612;
+    font-family: 'Bangers', 'Impact', sans-serif;
+    font-size: 20px;
+  }
+  .bullets li strong { color: #D62612; }
+  .bullets h3 {
+    font-family: 'Bangers', 'Impact', sans-serif;
+    font-size: 22px;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+
+  /* SPEECH BUBBLE */
+  .bubble {
+    position: absolute;
+    background: #fff;
+    border: 3px solid #1a1a1a;
+    border-radius: 18px;
+    padding: 6px 12px;
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1.2;
+    max-width: 55%;
+    z-index: 10;
+    box-shadow: 3px 3px 0 #1a1a1a;
+  }
+  .bubble.top-right { top: 8px; right: 8px; }
+  .bubble.top-left  { top: 8px; left: 8px; }
+
+  /* BANG */
+  .bang {
+    position: absolute;
+    background: #FFD93D;
+    color: #D62612;
+    font-family: 'Bangers', 'Impact', sans-serif;
+    font-size: 30px;
+    padding: 5px 14px;
+    border: 4px solid #1a1a1a;
+    transform: rotate(-8deg);
+    box-shadow: 4px 4px 0 #1a1a1a;
+    z-index: 11;
+    letter-spacing: 2px;
+  }
+  .bang.tr { top: 10px; right: 10px; }
+  .bang.bl { bottom: 60px; left: 10px; }
+
+  /* SLIDE NUMBER */
+  .slide-num {
+    position: absolute;
+    bottom: 14px;
+    right: 18px;
+    font-family: 'Bangers', 'Impact', sans-serif;
+    font-size: 14px;
+    color: #1a1a1a;
+    background: #FFD93D;
+    border: 2px solid #1a1a1a;
+    padding: 2px 10px;
+    box-shadow: 2px 2px 0 #1a1a1a;
+    letter-spacing: 1px;
+  }
+  .footer-strip {
+    position: absolute;
+    bottom: 14px;
+    left: 18px;
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 10px;
+    color: #555;
+    font-weight: bold;
+  }
+
+  /* SPEAKER NOTES */
+  .notes {
+    width: 1280px;
+    margin: 6px auto 24px auto;
+    background: #fff;
+    border: 3px solid #1a1a1a;
+    box-shadow: 6px 6px 0 #D62612;
+    padding: 14px 22px;
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #1a1a1a;
+  }
+  .notes h4 {
+    font-family: 'Bangers', 'Impact', sans-serif;
+    font-size: 16px;
+    color: #D62612;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .notes p { margin-bottom: 6px; }
+  .notes p strong { color: #D62612; }
+
+  /* PRINT BUTTON */
+  .print-btn {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    background: #D62612;
+    color: #FFD93D;
+    border: 3px solid #1a1a1a;
+    box-shadow: 4px 4px 0 #1a1a1a;
+    font-family: 'Bangers', 'Impact', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    padding: 10px 20px;
+    cursor: pointer;
+    z-index: 1000;
+    transform: rotate(-2deg);
+    text-transform: uppercase;
+  }
+  .print-btn:hover {
+    background: #FFD93D;
+    color: #D62612;
+  }
+  @media print {
+    body { background: #fff; }
+    .slide { margin: 0; box-shadow: none; border: none; page-break-after: always; }
+    .notes { page-break-after: always; box-shadow: none; }
+    .print-btn { display: none; }
+  }
+
+  /* CAUSES grid (slide 3) */
+  .cause-box {
+    background: #fff;
+    border: 4px solid #1a1a1a;
+    box-shadow: 5px 5px 0 #1a1a1a;
+    padding: 10px 14px;
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 13px;
+    line-height: 1.35;
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+  }
+  .cause-box .ttl {
+    font-family: 'Bangers', 'Impact', sans-serif;
+    font-size: 28px;
+    color: #D62612;
+    letter-spacing: 1.5px;
+    text-shadow: 2px 2px 0 #1a1a1a;
+    line-height: 1;
+  }
+  .cause-box .sub {
+    font-family: 'Comic Sans MS', cursive;
+    font-style: italic;
+    font-size: 13px;
+    margin: 4px 0 8px 0;
+    color: #2B6CB0;
+  }
+
+  /* TIMELINE step (slide 2) */
+  .step {
+    background: #1a1a1a;
+    color: #FAF4DC;
+    border: 4px solid #1a1a1a;
+    box-shadow: 5px 5px 0 #D62612;
+    padding: 14px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .step .date {
+    font-family: 'Bangers', 'Impact', sans-serif;
+    font-size: 26px;
+    color: #FFD93D;
+    line-height: 1;
+    letter-spacing: 1px;
+  }
+  .step .year {
+    font-family: 'Bangers', 'Impact', sans-serif;
+    font-size: 38px;
+    color: #FFD93D;
+    text-shadow: 3px 3px 0 #D62612;
+    line-height: 1.1;
+    margin-top: 2px;
+  }
+  .step .desc {
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 13px;
+    margin-top: 10px;
+    font-weight: bold;
+    line-height: 1.3;
+  }
+
+  /* THANK YOU */
+  .thanks {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+  }
+  .thanks .big-bang {
+    background: #FFD93D;
+    color: #D62612;
+    font-family: 'Bangers', 'Impact', sans-serif;
+    font-size: 90px;
+    padding: 26px 50px;
+    border: 6px solid #1a1a1a;
+    box-shadow: 10px 10px 0 #1a1a1a;
+    transform: rotate(-3deg);
+    letter-spacing: 4px;
+    text-shadow: 5px 5px 0 #1a1a1a;
+  }
+  .thanks .closing {
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 17px;
+    margin-top: 30px;
+    background: #fff;
+    border: 4px solid #1a1a1a;
+    box-shadow: 6px 6px 0 #1a1a1a;
+    padding: 16px 28px;
+    transform: rotate(1deg);
+    font-weight: bold;
+    max-width: 800px;
+    line-height: 1.5;
+    text-align: left;
+  }
+  .thanks .closing strong { color: #D62612; }
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">★ Print ★</button>
+
+<!-- ============================================================
+     SLIDE 1 — COVER
+============================================================ -->
+<div class="slide cover">
+  <div class="title-panel">
+    <h1>THE PARTICIPATION OF BULGARIA<br>IN THE FIRST WORLD WAR</h1>
+    <div class="subtitle">Why a small country joined a giant war — and what it was really fighting for.</div>
+  </div>
+  <div class="dates">1914 — 1918</div>
+  <div class="author">Eva Velcheva · 8c · NKG</div>
+</div>
+<div class="notes">
+  <h4>★ Slide 1 — Opening (~30 sec)</h4>
+  <p>Speak slowly. Look at the class.</p>
+  <p>"Hello everybody. Today I will tell you about how Bulgaria — my country — took part in the First World War.</p>
+  <p>This is a story most people in Germany have never heard. But it is connected to your history too. And to my family's history. So please listen.</p>
+  <p>The presentation will take about fifteen minutes. At the end I will pass around some postcards from this war and I will be happy to answer your questions."</p>
+  <p><em>[Smile. Click.]</em></p>
+</div>
+
+<!-- ============================================================
+     SLIDE 2 — WHEN
+============================================================ -->
+<div class="slide">
+  <div class="title-panel">
+    <h1>★ WHEN WAS THE WAR?</h1>
+    <div class="subtitle">The First World War — four years and three months.</div>
+  </div>
+  <div class="grid-4">
+    <div class="step">
+      <div class="date">28 JULY</div>
+      <div class="year">1914</div>
+      <div class="desc">War begins.<br>Austria-Hungary attacks Serbia.</div>
+    </div>
+    <div class="step">
+      <div class="date">11 NOV</div>
+      <div class="year">1918</div>
+      <div class="desc">War ends.<br>Germany signs the armistice.</div>
+    </div>
+    <div class="step" style="background:#D62612;box-shadow:5px 5px 0 #1a1a1a;">
+      <div class="year" style="color:#FFD93D;text-shadow:3px 3px 0 #1a1a1a;">10 MIL</div>
+      <div class="date" style="color:#FFD93D;font-size:18px;">DEAD</div>
+      <div class="desc">Soldiers killed.<br>About 21 million wounded.</div>
+    </div>
+    <div class="step" style="background:#2B6CB0;box-shadow:5px 5px 0 #1a1a1a;">
+      <div class="year">32</div>
+      <div class="date" style="font-size:18px;">COUNTRIES</div>
+      <div class="desc">Were drawn into the war.</div>
+    </div>
+  </div>
+  <div class="slide-num">2 / 22</div>
+  <div class="footer-strip">BULGARIA IN WORLD WAR I · EVA VELCHEVA · 8c · NKG</div>
+</div>
+<div class="notes">
+  <h4>★ Slide 2 — When (~35 sec)</h4>
+  <p>"First — when was this war? It started on the 28th of July 1914 when Austria-Hungary declared war on Serbia. It ended four years later, on the 11th of November 1918 — Remembrance Day in many countries.</p>
+  <p>About <strong>10 million soldiers died</strong>. About 21 million were wounded. 32 countries were drawn in. The deadliest war the world had ever seen — until the next one started 21 years later. We will come back to that connection at the end."</p>
+</div>
+
+<!-- ============================================================
+     SLIDE 3 — MAIN CAUSES
+============================================================ -->
+<div class="slide">
+  <div class="title-panel">
+    <h1>★ WHY DID THE WAR REALLY START?</h1>
+    <div class="subtitle">The murder in Sarajevo was just the spark. The deep causes were already there — remember M-A-I-N.</div>
+  </div>
+  <div class="grid-2x2">
+    <div class="cause-box">
+      <div class="ttl">M — MILITARISM</div>
+      <div class="sub">An arms race.</div>
+      Germany, Britain, Russia built huge armies and navies. Generals planned for war as the next step of politics.
+    </div>
+    <div class="cause-box">
+      <div class="ttl">A — ALLIANCES</div>
+      <div class="sub">Two armed camps.</div>
+      Europe was split into two blocks. Any small fight would drag everyone in — like a row of dominoes.
+    </div>
+    <div class="cause-box">
+      <div class="ttl">I — IMPERIALISM</div>
+      <div class="sub">Fighting for colonies.</div>
+      Britain, France, Germany, Russia competed for colonies in Africa and Asia. Markets, raw materials, prestige.
+    </div>
+    <div class="cause-box">
+      <div class="ttl">N — NATIONALISM</div>
+      <div class="sub">Every people, a state.</div>
+      Serbs, Czechs, Poles, Bulgarians, Italians — all wanted their own national state. The old empires were coming apart.
+    </div>
+  </div>
+  <div class="slide-num">3 / 22</div>
+  <div class="footer-strip">BULGARIA IN WORLD WAR I · EVA VELCHEVA · 8c · NKG</div>
+</div>
+<div class="notes">
+  <h4>★ Slide 3 — The real causes (~60 sec, IMPORTANT)</h4>
+  <p>You may have heard WWI started because Franz Ferdinand was shot. True — but only the spark. The deep causes were already there. Historians remember them with one word: <strong>MAIN</strong>.</p>
+  <p><strong>M — Militarism:</strong> every big country was in an arms race; war was seen as a natural next step of politics.</p>
+  <p><strong>A — Alliances:</strong> Triple Alliance vs Triple Entente — like dominoes.</p>
+  <p><strong>I — Imperialism:</strong> competition for colonies, markets, prestige. Germany was a young empire and felt cheated.</p>
+  <p><strong>N — Nationalism:</strong> smaller peoples wanted their own state — especially in the Balkans, this was explosive.</p>
+  <p>When Franz Ferdinand was shot — the dry wood was already piled high. The murder was just the match."</p>
+</div>
+
+<!-- ============================================================
+     SLIDE 4 — THE SPARK
+============================================================ -->
+<div class="slide">
+  <div class="title-panel">
+    <h1>★ THE SPARK · 28 JUNE 1914</h1>
+    <div class="subtitle">One murder triggered the chain reaction.</div>
+  </div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-head red">SARAJEVO — THE ASSASSINATION</div>
+      <div class="panel-img">
+        <img src="images/sarajevo_jstor.jpg" alt="Sarajevo">
+        <div class="bang tr">BANG!</div>
+      </div>
+      <div class="panel-cap">
+        Assassination of <strong>Archduke Franz Ferdinand</strong>, heir to the Austro-Hungarian throne. Sarajevo, 28 June 1914.
+      </div>
+    </div>
+    <div class="bullets">
+      <h3>THE CHAIN REACTION</h3>
+      <ul>
+        <li><strong>Austria-Hungary</strong> → attacks Serbia.</li>
+        <li><strong>Russia</strong> → defends Serbia.</li>
+        <li><strong>Germany</strong> → defends Austria.</li>
+        <li><strong>France &amp; Britain</strong> → fight Germany.</li>
+        <li style="margin-top:8px;">In one week — <strong>Europe was at war</strong>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">4 / 22</div>
+  <div class="footer-strip">BULGARIA IN WORLD WAR I · EVA VELCHEVA · 8c · NKG</div>
+</div>
+<div class="notes">
+  <h4>★ Slide 4 — The spark (~35 sec)</h4>
+  <p>On 28 June 1914 a young Serbian, <strong>Gavrilo Princip</strong>, shot Archduke Franz Ferdinand — the man in the white uniform with the green plume — in Sarajevo.</p>
+  <p>Austria-Hungary blamed Serbia and declared war one month later. The alliances kicked in: Russia mobilized → Germany declared war on Russia and France → invaded Belgium → Britain joined. In one week most of Europe was at war."</p>
+</div>
+
+<!-- ============================================================
+     SLIDE 5 — WHO FOUGHT AND WHY
+============================================================ -->
+<div class="slide">
+  <div class="title-panel">
+    <h1>★ WHO FOUGHT, AND WHY?</h1>
+    <div class="subtitle">Each country had its own real reason — not just alliance loyalty.</div>
+  </div>
+  <div class="grid-2">
+    <div class="bullets" style="background:#fff;">
+      <h3 style="color:#D62612;">★ THE CENTRAL POWERS</h3>
+      <ul style="font-size:13px;">
+        <li><strong>GERMANY</strong> (1914) — break British naval power, lead the empires.</li>
+        <li><strong>AUSTRIA-HUNGARY</strong> (1914) — stop Serb nationalism breaking the empire apart.</li>
+        <li><strong>OTTOMAN EMPIRE</strong> (1914) — old Russian enemy; recover lost lands.</li>
+        <li><strong>BULGARIA</strong> (Oct 1915) — liberate Macedonia and Thrace.</li>
+      </ul>
+    </div>
+    <div class="bullets" style="background:#fff;">
+      <h3 style="color:#2B6CB0;">★ THE ENTENTE (ALLIES)</h3>
+      <ul style="font-size:13px;">
+        <li><strong>FRANCE</strong> (1914) — revenge for Alsace-Lorraine, lost in 1871.</li>
+        <li><strong>BRITAIN</strong> (1914) — defend Belgium; stop Germany dominating Europe.</li>
+        <li><strong>RUSSIA</strong> (1914 → out 1917) — protect Slavic Serbia; want Constantinople.</li>
+        <li><strong>ITALY</strong> (May 1915) — switched sides for promised Austrian land.</li>
+        <li><strong>USA</strong> (April 1917) — German U-boats sank American ships.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">5 / 22</div>
+  <div class="footer-strip">BULGARIA IN WORLD WAR I · EVA VELCHEVA · 8c · NKG</div>
+</div>
+<div class="notes">
+  <h4>★ Slide 5 — Who fought (~25 sec)</h4>
+  <p>Each country had its own real reason to fight. Central Powers on the left, Entente on the right. <strong>Bulgaria joined late — October 1915 — for Macedonia and Thrace.</strong></p>
+</div>
+
+<!-- ============================================================
+     SLIDE 6 — WHAT THE WAR LOOKED LIKE
+============================================================ -->
+<div class="slide">
+  <div class="title-panel">
+    <h1>★ WHAT THE WAR LOOKED LIKE</h1>
+    <div class="subtitle">Trench warfare — four years of mud, machine guns and barely moving lines.</div>
+  </div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-head blue">THE TRENCHES</div>
+      <div class="panel-img">
+        <img src="images/trenches2.jpg" alt="Bulgarian soldiers in a trench">
+        <div class="bubble top-left">"STEADY!"</div>
+      </div>
+      <div class="panel-cap">
+        A soldier in a front-line trench with a machine gun.
+      </div>
+    </div>
+    <div class="bullets">
+      <h3>FOR FOUR YEARS:</h3>
+      <ul>
+        <li>Soldiers lived in <strong>muddy holes</strong> in the ground.</li>
+        <li>They fought with <strong>machine guns, artillery, poison gas</strong>.</li>
+        <li>Hundreds of thousands died — and the front lines barely moved.</li>
+        <li>This is the world Bulgaria was about to step into.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">6 / 22</div>
+  <div class="footer-strip">BULGARIA IN WORLD WAR I · EVA VELCHEVA · 8c · NKG</div>
+</div>
+<div class="notes">
+  <h4>★ Slide 6 — What war looked like (~20 sec)</h4>
+  <p>Industrial war. Mud, machine guns, poison gas. Hundreds of thousands died to move the front a few kilometers. That is the world Bulgaria was about to step into.</p>
+</div>
+
+<!-- ============================================================
+     SLIDE 7 — WHY BULGARIA JOINED · PART 1
+============================================================ -->
+<div class="slide">
+  <div class="title-panel">
+    <h1>★ WHY DID BULGARIA JOIN? — PART 1</h1>
+    <div class="subtitle">To understand 1915, you need to go back to 1878.</div>
+  </div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-head green">SAN STEFANO · 1878</div>
+      <div class="panel-img contain">
+        <img src="images/sanstefano.jpg" alt="San Stefano map">
+      </div>
+      <div class="panel-cap">
+        Bulgaria 1878. Solid red = San Stefano (promised). Striped = Berlin (what was left).
+      </div>
+    </div>
+    <div class="bullets">
+      <h3>THE WOUND</h3>
+      <ul>
+        <li><strong>March 1878:</strong> Russia defeats the Ottomans. Bulgaria is promised a <strong>huge territory</strong> — Greater Bulgaria.</li>
+        <li><strong>July 1878:</strong> Britain and Austria say <strong>NO</strong>.</li>
+        <li>At the Congress of Berlin they cut Bulgaria into <strong>three small pieces</strong>.</li>
+        <li>This is the wound Bulgaria carried for the next 40 years.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">7 / 22</div>
+  <div class="footer-strip">BULGARIA IN WORLD WAR I · EVA VELCHEVA · 8c · NKG</div>
+</div>
+<div class="notes">
+  <h4>★ Slide 7 — The 1878 wound (~30 sec)</h4>
+  <p>Russia defeated the Ottomans and signed the Treaty of San Stefano — giving Bulgaria all the red area on the map. Four months later Britain and Austria forced the Congress of Berlin and cut Bulgaria into three small pieces. Imagine Germany unifying in 1871 — and being forced to give back Bavaria four months later. That is the wound.</p>
+</div>
+
+<!-- ============================================================
+     SLIDE 8 — WHY BULGARIA JOINED · PART 2
+============================================================ -->
+<div class="slide">
+  <div class="title-panel">
+    <h1>★ WHY DID BULGARIA JOIN? — PART 2</h1>
+    <div class="subtitle">It was NOT about taking new land. It was about reuniting our own people.</div>
+  </div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-head red">BULGARIAN-SPEAKING AREAS, 1912</div>
+      <div class="panel-img contain">
+        <img src="images/ethno_1912.png" alt="Ethnographic map 1912">
+      </div>
+      <div class="panel-cap">
+        Red = Bulgarian-speaking villages and towns, 1912.
+      </div>
+    </div>
+    <div class="bullets">
+      <h3>THIS IS IMPORTANT</h3>
+      <ul>
+        <li>Red areas = where Bulgarian was spoken in 1912.</li>
+        <li><strong>Bulgarian schools. Bulgarian churches. Bulgarian families.</strong></li>
+        <li>Not "foreign lands" — Bulgarian people cut off from Bulgaria in 1878.</li>
+        <li>The goal: bring the lost brothers home.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">8 / 22</div>
+  <div class="footer-strip">BULGARIA IN WORLD WAR I · EVA VELCHEVA · 8c · NKG</div>
+</div>
+<div class="notes">
+  <h4>★ Slide 8 — The most important point (~30 sec)</h4>
+  <p>This is the most important slide. <strong>When Bulgaria joined the war in 1915, it was NOT to take new land — it was to bring its own people back.</strong> Bulgarian villages, schools, churches were left outside Bulgaria in 1878. In Bulgarian eyes this was reunification, not conquest. <em>[Pause.]</em></p>
+</div>
+
+<!-- ============================================================
+     SLIDE 9 — KOSTUR / FAMILY STORY
+============================================================ -->
+<div class="slide">
+  <div class="title-panel">
+    <h1>★ AND THIS IS ALSO MY OWN STORY</h1>
+    <div class="subtitle">My family comes from one of those Bulgarian-speaking villages.</div>
+  </div>
+  <div class="grid-2">
+    <div class="big-num" style="box-shadow:6px 6px 0 #D62612;">
+      <div class="num" style="font-size:60px;">★ KOSTUR</div>
+      <div class="lbl" style="margin-top:14px;">Today: Kastoria, northern Greece.</div>
+      <div class="sub" style="font-size:14px;color:#1a1a1a;margin-top:18px;line-height:1.5;">
+        Before 1913 — Bulgarian<br>schools, churches, bishop.<br><br>
+        After the Balkan Wars,<br>the border moved south.
+      </div>
+    </div>
+    <div class="bullets">
+      <h3>A FAMILY CHOICE</h3>
+      <ul>
+        <li>Bulgarians had to choose: stay and lose everything, or leave forever.</li>
+        <li><strong>My family chose to leave.</strong></li>
+        <li>They walked north with what they could carry.</li>
+        <li>This is not just textbook history — it is my family's story.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">9 / 22</div>
+  <div class="footer-strip">BULGARIA IN WORLD WAR I · EVA VELCHEVA · 8c · NKG</div>
+</div>
+<div class="notes">
+  <h4>★ Slide 9 — Family connection (~25 sec, warm tone)</h4>
+  <p>My family is from <strong>Kostur</strong> — today Kastoria in northern Greece. After 1913 the border moved south and Bulgarian families had to choose: become Greek or leave everything behind. My great-great-grandparents chose to leave.</p>
+</div>
+
+<!-- ============================================================
+     SLIDE 10 — BALKAN WARS
+============================================================ -->
+<div class="slide">
+  <div class="title-panel">
+    <h1>★ BEFORE WWI — THE BALKAN WARS</h1>
+    <div class="subtitle">1912–1913. Bulgaria tried once. It ended in catastrophe.</div>
+  </div>
+  <div class="grid-3" style="height: calc(100% - 180px);">
+    <div class="step" style="background:#00966E;box-shadow:5px 5px 0 #1a1a1a;">
+      <div class="date">OCT 1912</div>
+      <div class="desc" style="font-size:14px;">Bulgaria + Serbia + Greece + Montenegro attack the Ottoman Empire to liberate Macedonia.</div>
+    </div>
+    <div class="step" style="background:#2B6CB0;box-shadow:5px 5px 0 #1a1a1a;">
+      <div class="date">MAY 1913</div>
+      <div class="desc" style="font-size:14px;">They win. The Ottomans are pushed almost out of Europe.</div>
+    </div>
+    <div class="step" style="background:#D62612;box-shadow:5px 5px 0 #1a1a1a;">
+      <div class="date">JUN 1913</div>
+      <div class="desc" style="font-size:14px;">The allies refuse to give Bulgaria its share of Macedonia. Bulgaria attacks them.</div>
+    </div>
+  </div>
+  <div class="bullets" style="margin-top:14px;">
+    <h3 style="color:#D62612;">★ 33 DAYS LATER: BULGARIA COLLAPSES</h3>
+    <div style="font-family:'Comic Sans MS',cursive;font-size:14px;font-weight:bold;line-height:1.4;">
+      Romania invades from the north. The Ottomans take back territory in the south. Serbia keeps Macedonia. Greece keeps Kostur. Romania takes Dobruja.
+      Bulgarians call this <strong>"THE NATIONAL CATASTROPHE."</strong>
+    </div>
+  </div>
+  <div class="slide-num">10 / 22</div>
+  <div class="footer-strip">BULGARIA IN WORLD WAR I · EVA VELCHEVA · 8c · NKG</div>
+</div>
+<div class="notes">
+  <h4>★ Slide 10 — Balkan Wars (~25 sec)</h4>
+  <p>Bulgaria already tried once — three years before WWI. First Balkan War: won together with Serbia and Greece. Second Balkan War: turned on by the allies, fought four countries at once, collapsed in 33 days. <strong>The National Catastrophe.</strong> This left Bulgaria desperate for another chance.</p>
+</div>
+
+<!-- ============================================================
+     SLIDE 11 — BULGARIA'S CHOICE 1915
+============================================================ -->
+<div class="slide">
+  <div class="title-panel">
+    <h1>★ 1915 — BULGARIA'S CHOICE</h1>
+    <div class="subtitle">Both sides came offering deals. One offer was much better.</div>
+  </div>
+  <div class="grid-2">
+    <div class="bullets">
+      <h3 style="color:#D62612;">★ THE CENTRAL POWERS</h3>
+      <div style="font-family:'Comic Sans MS',cursive;font-size:13px;font-style:italic;margin-bottom:8px;">Germany · Austria-Hungary · Ottomans</div>
+      <ul style="font-size:14px;">
+        <li><strong>ALL</strong> of Macedonia</li>
+        <li>Eastern Thrace</li>
+        <li>Parts of Dobruja</li>
+        <li><strong>Guaranteed in writing</strong></li>
+        <li style="margin-top:6px;">They could deliver — already at war with Serbia.</li>
+      </ul>
+    </div>
+    <div class="bullets">
+      <h3 style="color:#2B6CB0;">★ THE ENTENTE</h3>
+      <div style="font-family:'Comic Sans MS',cursive;font-size:13px;font-style:italic;margin-bottom:8px;">Britain · France · Russia</div>
+      <ul style="font-size:14px;">
+        <li>? "Some of Macedonia"</li>
+        <li>? After the war is won</li>
+        <li>? If Serbia agrees</li>
+        <li>? Probably</li>
+        <li style="margin-top:6px;">Problem: Serbia was their ally, and Serbia owned Macedonia.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">11 / 22</div>
+  <div class="footer-strip">BULGARIA IN WORLD WAR I · EVA VELCHEVA · 8c · NKG</div>
+</div>
+<div class="notes">
+  <h4>★ Slide 11 — The Choice (~25 sec)</h4>
+  <p>Central Powers: all of Macedonia, in writing. Entente: vague — "some," "after," "if Serbia agrees." For a country still grieving the National Catastrophe, only one answer. September 1915: secret treaty with Germany. October 1915: Bulgaria enters the war.</p>
+</div>
+
+<!-- ============================================================
+     SLIDE 12 — FERDINAND
+============================================================ -->
+<div class="slide">
+  <div class="title-panel">
+    <h1>★ THE TSAR WHO MADE THE CHOICE</h1>
+    <div class="subtitle">Tsar Ferdinand I · pictured with his ally Kaiser Wilhelm II.</div>
+  </div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-head red">FERDINAND I — TSAR OF BULGARIA (1908–1918)</div>
+      <div class="panel-img">
+        <img src="images/ferdinand_landscape_3.jpg" alt="Tsar Ferdinand">
+        <div class="bubble top-right">"To Berlin!"</div>
+      </div>
+      <div class="panel-cap">
+        Kaiser Wilhelm II (Germany) and Tsar Ferdinand (Bulgaria), c. 1916.
+      </div>
+    </div>
+    <div class="bullets">
+      <h3>"FOXY FERDINAND"</h3>
+      <ul>
+        <li><strong>Born</strong> 1861 in Vienna — a German prince by birth.</li>
+        <li>Spoke <strong>6 languages</strong> fluently.</li>
+        <li>His <strong>dream:</strong> rebuild a Greater Bulgaria.</li>
+        <li>His <strong>choice:</strong> October 1915 — join Germany.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">12 / 22</div>
+  <div class="footer-strip">BULGARIA IN WORLD WAR I · EVA VELCHEVA · 8c · NKG</div>
+</div>
+<div class="notes">
+  <h4>★ Slide 12 — Ferdinand (~20 sec)</h4>
+  <p>The man who made the choice: <strong>Tsar Ferdinand of Bulgaria.</strong> A German prince by birth, cousin of Kaiser Wilhelm II. Spoke six languages. Nicknamed "Foxy Ferdinand." Dreamed of being called Emperor of the East.</p>
+</div>
+
+<!-- ============================================================
+     SLIDE 13 — RADOSLAVOV
+============================================================ -->
+<div class="slide">
+  <div class="title-panel">
+    <h1>★ THE PRIME MINISTER · VASIL RADOSLAVOV</h1>
+    <div class="subtitle">He negotiated the secret treaty with Germany.</div>
+  </div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-head purple">VASIL RADOSLAVOV (1854 – 1929)</div>
+      <div class="panel-img contain">
+        <img src="images/radoslavov_portrait.jpg" alt="Vasil Radoslavov">
+      </div>
+      <div class="panel-cap">
+        Prime Minister of Bulgaria, 1913 – 1918.
+      </div>
+    </div>
+    <div class="bullets">
+      <h3>THE ARCHITECT</h3>
+      <ul>
+        <li>Openly <strong>pro-German</strong>.</li>
+        <li>Convinced Ferdinand that Germany would win quickly.</li>
+        <li>Negotiated the <strong>secret treaty with Berlin</strong> in September 1915.</li>
+        <li>Bulgaria mobilized <strong>600,000 soldiers</strong> — the largest army in its history.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">13 / 22</div>
+  <div class="footer-strip">BULGARIA IN WORLD WAR I · EVA VELCHEVA · 8c · NKG</div>
+</div>
+<div class="notes">
+  <h4>★ Slide 13 — Radoslavov (~20 sec)</h4>
+  <p>Pro-German prime minister. Negotiated the secret treaty in September 1915. A month later — 600,000 men mobilized, the largest army Bulgaria ever fielded.</p>
+</div>
+
+<!-- ============================================================
+     SLIDE 14 — TUTRAKAN
+============================================================ -->
+<div class="slide">
+  <div class="title-panel">
+    <h1>★ SEPTEMBER 1916 · TUTRAKAN</h1>
+    <div class="subtitle">Commander-in-Chief General Nikola Zhekov leads one of the war's greatest victories.</div>
+  </div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-head blue">BATTLE OF TUTRAKAN</div>
+      <div class="panel-img">
+        <img src="images/doyran2.jpg" alt="Captured Romanian weapons">
+        <div class="bang bl">POW!</div>
+      </div>
+      <div class="panel-cap">
+        Captured Romanian weapons — Bulgarian attacks on the map shown in red.
+      </div>
+    </div>
+    <div class="big-num">
+      <div class="num" style="font-size:80px;">28,000</div>
+      <div class="lbl">Romanian prisoners taken in 5 days.</div>
+      <div class="sub" style="margin-top:14px;line-height:1.4;">
+        More than the entire attacking force.<br>
+        A stunning victory.
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">14 / 22</div>
+  <div class="footer-strip">BULGARIA IN WORLD WAR I · EVA VELCHEVA · 8c · NKG</div>
+</div>
+<div class="notes">
+  <h4>★ Slide 14 — Tutrakan (~25 sec)</h4>
+  <p>Romania joined the Entente in 1916 and invaded Bulgaria. The Bulgarian Third Army, commanded by <strong>General Nikola Zhekov</strong>, stormed the Romanian fortress of Tutrakan in five days. <strong>28,000 prisoners</strong> — captured by a smaller attacking force. One of the most spectacular victories of the war.</p>
+</div>
+
+<!-- ============================================================
+     SLIDE 15 — IVAN KOLEV
+============================================================ -->
+<div class="slide">
+  <div class="title-panel">
+    <h1>★ GENERAL IVAN KOLEV · "THE CENTAUR"</h1>
+    <div class="subtitle">Bulgaria's greatest cavalry commander.</div>
+  </div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-head purple">"HALF MAN, HALF HORSE"</div>
+      <div class="panel-img">
+        <img src="images/Doyranjpg.jpg" alt="Bulgarian cavalry">
+      </div>
+      <div class="panel-cap">
+        Born 1863 in Dobruja. Died 1917 of typhus, aged 53.
+      </div>
+    </div>
+    <div class="bullets">
+      <h3>THE LEGEND</h3>
+      <ul>
+        <li>Born in <strong>Dobruja</strong> — the land Romania took in 1913.</li>
+        <li>Led the cavalry that <strong>took it back</strong> in 1916.</li>
+        <li>His charges across Dobruja became legendary — fast, fearless, decisive.</li>
+        <li>The Cavalry Division still bears his name.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">15 / 22</div>
+  <div class="footer-strip">BULGARIA IN WORLD WAR I · EVA VELCHEVA · 8c · NKG</div>
+</div>
+<div class="notes">
+  <h4>★ Slide 15 — Kolev (~20 sec)</h4>
+  <p>"The Centaur" — half man, half horse. Born in Dobruja, took it back from Romania in 1916. Died of typhus in 1917 — typhus killed more soldiers in WWI than bullets did.</p>
+</div>
+
+<!-- ============================================================
+     SLIDE 16 — MACEDONIAN FRONT / DOIRAN
+============================================================ -->
+<div class="slide">
+  <div class="title-panel">
+    <h1>★ MEANWHILE, IN THE SOUTH...</h1>
+    <div class="subtitle">The Bulgarian Verdun. Lake Doiran — three battles in three years. The line never fell.</div>
+  </div>
+  <div class="grid-3">
+    <div class="big-num">
+      <div class="num" style="font-size:80px;">3</div>
+      <div class="lbl">BATTLES</div>
+      <div class="sub">1916 · 1917 · 1918</div>
+    </div>
+    <div class="big-num" style="box-shadow:6px 6px 0 #2B6CB0;">
+      <div class="num" style="font-size:64px;">3 : 1</div>
+      <div class="lbl">THE ODDS</div>
+      <div class="sub">Allied attackers vs<br>Bulgarian defenders</div>
+    </div>
+    <div class="big-num" style="box-shadow:6px 6px 0 #00966E;">
+      <div class="num" style="font-size:80px;">0</div>
+      <div class="lbl">TIMES BROKEN</div>
+      <div class="sub">The position never fell.</div>
+    </div>
+  </div>
+  <div class="slide-num">16 / 22</div>
+  <div class="footer-strip">BULGARIA IN WORLD WAR I · EVA VELCHEVA · 8c · NKG</div>
+</div>
+<div class="notes">
+  <h4>★ Slide 16 — Macedonian Front (~20 sec)</h4>
+  <p>Allies landed at Thessaloniki and pushed north. Bulgarian defensive line built across the mountains. Key position: Lake Doiran. Three Allied offensives. Three Allied defeats. <strong>"The Bulgarian Verdun."</strong></p>
+</div>
+
+<!-- ============================================================
+     SLIDE 17 — VLADIMIR VAZOV
+============================================================ -->
+<div class="slide">
+  <div class="title-panel">
+    <h1>★ GENERAL VLADIMIR VAZOV · HERO OF DOIRAN</h1>
+    <div class="subtitle">The defender who earned the salute of his enemies.</div>
+  </div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-head green">GENERAL VLADIMIR VAZOV (1868 – 1945)</div>
+      <div class="panel-img">
+        <img src="images/vazov_v2.jpg" alt="Vazov with sons">
+      </div>
+      <div class="panel-cap">
+        General Vladimir Vazov (centre, with medals) and his three sons.
+      </div>
+    </div>
+    <div class="bullets">
+      <h3>A NAME YOU KNOW</h3>
+      <ul>
+        <li>Brother of <strong>Ivan Vazov</strong> — the Bulgarian national poet.</li>
+        <li><strong>Sept 1918:</strong> 3,000 British dead in a single day. The line held.</li>
+        <li><strong>★ London, 1936:</strong> British veterans saluted him in the streets as a hero — twenty years later.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">17 / 22</div>
+  <div class="footer-strip">BULGARIA IN WORLD WAR I · EVA VELCHEVA · 8c · NKG</div>
+</div>
+<div class="notes">
+  <h4>★ Slide 17 — Vladimir Vazov (~30 sec, the showstopper)</h4>
+  <p>Brother of Ivan Vazov, the national poet. At Doiran 1918 he held off the British: 3,000 British dead in a single day, the line never fell. <strong>In 1936 British veterans of Doiran lined the streets of London and saluted him as a hero.</strong> The enemy you fought — coming out to honor you twenty years later. <em>[Big pause.]</em></p>
+</div>
+
+<!-- ============================================================
+     SLIDE 18 — PROPAGANDA POSTCARDS
+============================================================ -->
+<div class="slide">
+  <div class="title-panel">
+    <h1>★ HOW BULGARIA SOLD THE WAR</h1>
+    <div class="subtitle">Propaganda postcards — the social media of 1916.</div>
+  </div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-head red">★ HANDOUT MOMENT</div>
+      <div class="panel-img">
+        <img src="images/Postcard_on_Bulgaria_entering_the_war_IMG.jpg" alt="Postcard">
+      </div>
+      <div class="panel-cap">
+        Real Bulgarian propaganda postcard — Bulgaria joins the war.
+      </div>
+    </div>
+    <div class="bullets">
+      <h3>LOOK FOR</h3>
+      <ul>
+        <li>Soldiers as <strong>heroic liberators</strong>.</li>
+        <li>Macedonia drawn as a <strong>woman in chains</strong> being freed.</li>
+        <li>Tsar Ferdinand as a <strong>medieval knight</strong>.</li>
+        <li>Maps of <strong>"Greater Bulgaria."</strong></li>
+        <li style="margin-top:8px;color:#D62612;">One message: <em>"Bring the lost brothers home."</em></li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">18 / 22</div>
+  <div class="footer-strip">BULGARIA IN WORLD WAR I · EVA VELCHEVA · 8c · NKG</div>
+</div>
+<div class="notes">
+  <h4>★ Slide 18 — Propaganda (~25 sec, interactive)</h4>
+  <p><em>[Hold up the handout. Pass it to the front row.]</em> Real postcards, scanned from museums. Notice: Macedonia as a woman in chains, Ferdinand as a knight, maps of Greater Bulgaria. Every country made propaganda — Bulgaria's said one thing: <strong>bring the lost brothers home.</strong></p>
+</div>
+
+<!-- ============================================================
+     SLIDE 19 — COLLAPSE
+============================================================ -->
+<div class="slide">
+  <div class="title-panel">
+    <h1>★ SEPTEMBER 1918 · THE COLLAPSE</h1>
+    <div class="subtitle">How a winning army lost the war — not on the battlefield, but at home.</div>
+  </div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-head red">DOBRO POLE — THE BREAKTHROUGH</div>
+      <div class="panel-img">
+        <img src="images/Dobro_pole.jpg" alt="Dobro Pole">
+      </div>
+      <div class="panel-cap">
+        Allies finally break through the Bulgarian line at Dobro Pole.
+      </div>
+    </div>
+    <div class="bullets">
+      <h3>THE TIMELINE</h3>
+      <ul>
+        <li><strong>Home front starving:</strong> three years of war drained Bulgaria. Soldiers unpaid. No bread.</li>
+        <li><strong>Sept 15</strong> — Allies break through at <strong>Dobro Pole</strong>.</li>
+        <li><strong>Sept 25</strong> — Soldiers mutiny. March on Sofia.</li>
+        <li><strong>Sept 29</strong> — Bulgaria surrenders. First of the Central Powers.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">19 / 22</div>
+  <div class="footer-strip">BULGARIA IN WORLD WAR I · EVA VELCHEVA · 8c · NKG</div>
+</div>
+<div class="notes">
+  <h4>★ Slide 19 — Collapse (~25 sec)</h4>
+  <p>By 1918 Bulgaria was starving — wheat went to feed German armies. The army still won battles, but the home front collapsed. <strong>Bulgaria became the first of the Central Powers to surrender — six weeks before Germany.</strong></p>
+</div>
+
+<!-- ============================================================
+     SLIDE 20 — COST / NEUILLY
+============================================================ -->
+<div class="slide">
+  <div class="title-panel">
+    <h1>★ THE COST · TREATY OF NEUILLY</h1>
+    <div class="subtitle">November 1919 — what Bulgaria paid for joining the war.</div>
+  </div>
+  <div class="grid-3" style="height: calc(100% - 180px);">
+    <div class="big-num">
+      <div class="num">≈ 100,000</div>
+      <div class="lbl">BULGARIAN DEAD</div>
+      <div class="sub">One in ten men of military age.</div>
+    </div>
+    <div class="big-num">
+      <div class="num">≈ 150,000</div>
+      <div class="lbl">WOUNDED</div>
+      <div class="sub">Many crippled for life.</div>
+    </div>
+    <div class="big-num">
+      <div class="num" style="font-size:34px;">MORE LAND<br>LOST FOREVER</div>
+      <div class="lbl" style="margin-top:6px;">Aegean coast<br>Western Outlands<br>Southern Dobruja</div>
+    </div>
+  </div>
+  <div class="bullets" style="margin-top:14px;">
+    <h3 style="color:#D62612;">★ TREATY OF NEUILLY</h3>
+    <div style="font-family:'Comic Sans MS',cursive;font-size:14px;font-weight:bold;line-height:1.4;">
+      Reparations: <strong>2.25 billion gold francs</strong>. Army capped at <strong>20,000 men</strong>. Tsar Ferdinand abdicates and flees to Germany.
+    </div>
+  </div>
+  <div class="slide-num">20 / 22</div>
+  <div class="footer-strip">BULGARIA IN WORLD WAR I · EVA VELCHEVA · 8c · NKG</div>
+</div>
+<div class="notes">
+  <h4>★ Slide 20 — The cost (~25 sec, sober)</h4>
+  <p>~100,000 dead — one in ten men of military age. ~150,000 wounded. Aegean coast lost forever. Reparations 2.25 billion gold francs. Ferdinand abdicates and flees to Coburg, in Bavaria — never sees Bulgaria again. <strong>The Second National Catastrophe.</strong></p>
+</div>
+
+<!-- ============================================================
+     SLIDE 21 — HOW WWI MADE WWII
+============================================================ -->
+<div class="slide">
+  <div class="title-panel">
+    <h1>★ HOW WWI MADE WWII POSSIBLE</h1>
+    <div class="subtitle">The peace treaties were so harsh they planted the seeds of the next war.</div>
+  </div>
+  <div class="grid-2">
+    <div class="bullets">
+      <h3 style="color:#D62612;">★ THE LOSERS WERE PUNISHED</h3>
+      <ul style="font-size:14px;">
+        <li><strong>GERMANY — Treaty of Versailles</strong></li>
+        <li style="padding-left:42px;list-style:none;">→ Massive reparations</li>
+        <li style="padding-left:42px;list-style:none;">→ Lost territory</li>
+        <li style="padding-left:42px;list-style:none;">→ Army limited to 100,000</li>
+        <li style="margin-top:6px;"><strong>BULGARIA — Treaty of Neuilly</strong></li>
+        <li style="padding-left:42px;list-style:none;">→ Lost the Aegean coast</li>
+        <li style="padding-left:42px;list-style:none;">→ Massive reparations</li>
+      </ul>
+    </div>
+    <div class="bullets" style="background:#1a1a1a;color:#FAF4DC;">
+      <h3 style="color:#FFD93D;">★ TWENTY YEARS LATER...</h3>
+      <ul style="font-size:15px;color:#FAF4DC;">
+        <li style="color:#FAF4DC;">Both countries — angry, humiliated, impoverished.</li>
+        <li style="color:#FAF4DC;">Both would join <strong style="color:#FFD93D;">Hitler in World War II</strong>.</li>
+        <li style="color:#FAF4DC;margin-top:8px;color:#FFD93D !important;"><strong>The harsh peace built the next war.</strong></li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">21 / 22</div>
+  <div class="footer-strip">BULGARIA IN WORLD WAR I · EVA VELCHEVA · 8c · NKG</div>
+</div>
+<div class="notes">
+  <h4>★ Slide 21 — Road to WWII (~30 sec, historical perspective)</h4>
+  <p>The peace treaties were harsh. Both Germany and Bulgaria felt cheated and humiliated. Twenty years later both joined the same side again — Nazi Germany. <strong>When you make peace, you have to make a peace that people can live with.</strong> That is the lesson.</p>
+</div>
+
+<!-- ============================================================
+     SLIDE 22 — CLOSING
+============================================================ -->
+<div class="slide">
+  <div class="thanks">
+    <div class="big-bang">THANK YOU!</div>
+    <div class="closing">
+      Bulgaria did not fight for conquest. It fought to bring its own people back — the Bulgarian-speaking villages of Macedonia and Thrace.<br><br>
+      Including families like mine, from <strong>Kostur</strong>.<br><br>
+      My great-great-grandparents told the story to my grandparents. They told it to my parents. <strong>And now I am telling it to you.</strong>
+    </div>
+  </div>
+  <div class="slide-num">22 / 22</div>
+  <div class="footer-strip">BULGARIA IN WORLD WAR I · EVA VELCHEVA · 8c · NKG</div>
+</div>
+<div class="notes">
+  <h4>★ Slide 22 — Closing (~25 sec, from the heart)</h4>
+  <p><em>[Slow down. Eye contact.]</em> Bulgaria did not fight to conquer foreign land. It fought to reunite a divided people. Families like mine, from Kostur, kept that memory alive — passed from great-great-grandparents to grandparents to parents — and now to you. This is what history really is: real families, real choices, real consequences that reach all the way to today.</p>
+  <p><strong>"Thank you very much. I am happy to answer any questions."</strong></p>
+</div>
+
+</body>
+</html>
